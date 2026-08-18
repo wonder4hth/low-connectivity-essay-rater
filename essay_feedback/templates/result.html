@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}{{ "反馈报告" if lang == "zh" else "Feedback Report" }}{% endblock %}
+{% block content %}
+  <h1>{{ "反馈报告" if lang == "zh" else "Feedback Report" }}</h1>
+  <p class="subtitle">
+    <a class="button-link" href="{{ url_for('index') }}">&larr; {{ "返回" if lang == "zh" else "Back" }}</a>
+  </p>
+
+  <div class="card">
+    {{ report_html | safe }}
+  </div>
+
+  <div class="actions">
+    <a class="button-link" href="{{ url_for('download', report_id=report_id, fmt='md') }}">
+      {{ "下载 Markdown" if lang == "zh" else "Download Markdown" }}
+    </a>
+    <a class="button-link" href="{{ url_for('download', report_id=report_id, fmt='json') }}">
+      {{ "下载 JSON" if lang == "zh" else "Download JSON" }}
+    </a>
+  </div>
+{% endblock %}

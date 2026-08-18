@@ -1,0 +1,112 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Essay Feedback Report",
+  "type": "object",
+  "required": ["length", "vocabulary", "grammar", "informative_persuasive", "coherence"],
+  "additionalProperties": false,
+  "properties": {
+    "length": {
+      "type": "object",
+      "required": ["word_count", "sentence_count", "avg_sentence_length", "assessment"],
+      "additionalProperties": false,
+      "properties": {
+        "word_count": {"type": "integer", "minimum": 0},
+        "sentence_count": {"type": "integer", "minimum": 0},
+        "avg_sentence_length": {"type": "number", "minimum": 0},
+        "assessment": {"type": "string", "pattern": "\\S"}
+      }
+    },
+    "vocabulary": {
+      "type": "object",
+      "required": ["overall_cefr", "distribution", "good_usage", "upgrade_suggestions"],
+      "additionalProperties": false,
+      "properties": {
+        "overall_cefr": {
+          "type": "string",
+          "enum": ["A1", "A2", "B1", "B2", "C1", "C2", "unknown"]
+        },
+        "distribution": {
+          "type": "object",
+          "required": ["A1", "A2", "B1", "B2", "C1", "C2", "unlisted"],
+          "additionalProperties": false,
+          "properties": {
+            "A1": {"type": "number"},
+            "A2": {"type": "number"},
+            "B1": {"type": "number"},
+            "B2": {"type": "number"},
+            "C1": {"type": "number"},
+            "C2": {"type": "number"},
+            "unlisted": {"type": "number"}
+          }
+        },
+        "good_usage": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["word", "cefr"],
+            "additionalProperties": false,
+            "properties": {
+              "word": {"type": "string", "pattern": "\\S"},
+              "cefr": {"type": "string", "enum": ["A1", "A2", "B1", "B2", "C1", "C2"]}
+            }
+          }
+        },
+        "upgrade_suggestions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["original", "upgraded", "cefr"],
+            "additionalProperties": false,
+            "properties": {
+              "original": {"type": "string", "pattern": "\\S"},
+              "upgraded": {"type": "string", "pattern": "\\S"},
+              "cefr": {"type": "string", "enum": ["A1", "A2", "B1", "B2", "C1", "C2"]}
+            }
+          }
+        }
+      }
+    },
+    "grammar": {
+      "type": "object",
+      "required": ["accuracy", "sentence_variety", "corrections"],
+      "additionalProperties": false,
+      "properties": {
+        "accuracy": {"type": "string", "pattern": "\\S"},
+        "sentence_variety": {"type": "string", "pattern": "\\S"},
+        "corrections": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["original", "revised", "reason"],
+            "additionalProperties": false,
+            "properties": {
+              "original": {"type": "string", "pattern": "\\S"},
+              "revised": {"type": "string", "pattern": "\\S"},
+              "reason": {"type": "string", "pattern": "\\S"}
+            }
+          }
+        }
+      }
+    },
+    "informative_persuasive": {
+      "type": "object",
+      "required": ["clarity_of_stance", "argumentation_depth"],
+      "additionalProperties": false,
+      "properties": {
+        "clarity_of_stance": {"type": "string", "pattern": "\\S"},
+        "argumentation_depth": {"type": "string", "pattern": "\\S"}
+      }
+    },
+    "coherence": {
+      "type": "object",
+      "required": ["transitions", "paragraph_structure", "flesch_kincaid_grade", "coleman_liau_index"],
+      "additionalProperties": false,
+      "properties": {
+        "transitions": {"type": "string", "pattern": "\\S"},
+        "paragraph_structure": {"type": "string", "pattern": "\\S"},
+        "flesch_kincaid_grade": {"type": "number"},
+        "coleman_liau_index": {"type": "number"}
+      }
+    }
+  }
+}

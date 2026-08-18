@@ -1,0 +1,27 @@
+[project]
+name = "essay-feedback"
+version = "0.1.0"
+description = "Offline, structured writing feedback for language learners, via a local LLM"
+requires-python = ">=3.10"
+dependencies = [
+    "ollama>=0.3.0",
+    "httpx>=0.27.0",
+    "textstat>=0.7.0",
+    "jsonschema>=4.0.0",
+    "flask>=3.0.0",
+]
+
+[project.scripts]
+essay-feedback = "essay_feedback.cli:main"
+essay-feedback-web = "essay_feedback.web:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["essay_feedback", "essay_feedback.data"]
+
+[tool.setuptools.package-data]
+"essay_feedback" = ["templates/*.html"]
+"essay_feedback.data" = ["*.csv", "*.md"]
