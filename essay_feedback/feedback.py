@@ -308,12 +308,15 @@ def render_html(data: dict, lang: str = "en") -> str:
     )
 
     return f"""
+<div class="card">
 <section>
   {header("length_header")}
   <p>{e(L["word_count"].format(n=length["word_count"]))}</p>
   <p>{e(L["sentence_count"].format(n=length["sentence_count"], avg=length["avg_sentence_length"]))}</p>
   <p>{e(L["assessment"].format(text=length["assessment"]))}</p>
 </section>
+</div>
+<div class="card">
 <section>
   {header("vocab_header")}
   <p>{e(L["overall_level"].format(level=vocab["overall_cefr"]))}</p>
@@ -323,6 +326,8 @@ def render_html(data: dict, lang: str = "en") -> str:
   <p>{e(L["upgrade_suggestions"])}</p>
   <ul>{upgrade_items}</ul>
 </section>
+</div>
+<div class="card">
 <section>
   {header("grammar_header")}
   <p>{e(L["accuracy"].format(text=grammar["accuracy"]))}</p>
@@ -330,15 +335,20 @@ def render_html(data: dict, lang: str = "en") -> str:
   <p>{e(L["corrections"])}</p>
   <ul>{correction_items}</ul>
 </section>
+</div>
+<div class="card">
 <section>
   {header("persuasive_header")}
   <p>{e(L["clarity"].format(text=persuasive["clarity_of_stance"]))}</p>
   <p>{e(L["depth"].format(text=persuasive["argumentation_depth"]))}</p>
 </section>
+</div>
+<div class="card">
 <section>
   {header("coherence_header")}
   <p>{e(L["transitions"].format(text=coherence["transitions"]))}</p>
   <p>{e(L["paragraph_structure"].format(text=coherence["paragraph_structure"]))}</p>
   <p>{e(L["readability"].format(fk=coherence["flesch_kincaid_grade"], cl=coherence["coleman_liau_index"]))}</p>
 </section>
+</div>
 """

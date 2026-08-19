@@ -1,13 +1,10 @@
 {% extends "base.html" %}
-{% block title %}{{ "作文反馈" if lang == "zh" else "Essay Feedback" }}{% endblock %}
+{% block title %}作文反馈 · Essay Feedback{% endblock %}
 {% block content %}
-  <h1>{{ "作文反馈" if lang == "zh" else "Essay Feedback" }}</h1>
+  <h1>作文反馈<span class="en">Essay Feedback</span></h1>
   <p class="subtitle">
-    {% if lang == "zh" %}
-      完全离线运行,不会联网。粘贴或上传英文作文,获取结构化反馈。
-    {% else %}
-      Runs fully offline. Paste or upload an English essay to get structured feedback.
-    {% endif %}
+    完全离线运行,不会联网。粘贴或上传英文作文,获取结构化反馈。
+    <span class="en">Runs fully offline. Paste or upload an English essay to get structured feedback.</span>
   </p>
 
   {% if error %}
@@ -17,24 +14,21 @@
   <div class="card">
     <form method="post" action="{{ url_for('analyze') }}" enctype="multipart/form-data">
       <label for="essay_text">
-        {{ "作文正文" if lang == "zh" else "Essay text" }}
+        作文正文<span class="en">Essay text</span>
       </label>
-      <textarea id="essay_text" name="essay_text" placeholder="{{ '在这里粘贴你的英文作文……' if lang == 'zh' else 'Paste your English essay here...' }}">{{ essay_text or "" }}</textarea>
+      <textarea id="essay_text" name="essay_text" placeholder="在这里粘贴你的英文作文…… / Paste your English essay here...">{{ essay_text or "" }}</textarea>
       <p class="hint">
-        {% if lang == "zh" %}
-          {{ min_words }}–{{ max_words }} 词。也可以不粘贴,改为上传下面的文件。
-        {% else %}
-          {{ min_words }}-{{ max_words }} words. Or upload a file instead of pasting.
-        {% endif %}
+        {{ min_words }}–{{ max_words }} 词。也可以不粘贴,改为上传下面的文件。
+        <span class="en">{{ min_words }}-{{ max_words }} words. Or upload a file instead of pasting.</span>
       </p>
 
       <div class="row">
         <div>
-          <label for="essay_file">{{ "或上传 .txt 文件" if lang == "zh" else "Or upload a .txt file" }}</label>
+          <label for="essay_file">或上传 .txt 文件<span class="en">Or upload a .txt file</span></label>
           <input type="file" id="essay_file" name="essay_file" accept=".txt,.md">
         </div>
         <div>
-          <label for="lang">{{ "反馈语言" if lang == "zh" else "Feedback language" }}</label>
+          <label for="lang">反馈语言<span class="en">Feedback language</span></label>
           <select id="lang" name="lang">
             <option value="zh" {{ "selected" if lang == "zh" else "" }}>简体中文</option>
             <option value="en" {{ "selected" if lang == "en" else "" }}>English</option>
@@ -43,16 +37,13 @@
       </div>
 
       <div class="row">
-        <button type="submit">{{ "开始分析" if lang == "zh" else "Analyze" }}</button>
+        <button type="submit">开始分析 · Analyze</button>
       </div>
     </form>
   </div>
 
   <p class="hint">
-    {% if lang == "zh" %}
-      首次分析可能需要几十秒到一两分钟,取决于本机 CPU 速度——本地模型正在生成反馈,不需要联网。
-    {% else %}
-      The first analysis may take anywhere from tens of seconds to a couple of minutes depending on your CPU -- the local model is generating feedback, no network needed.
-    {% endif %}
+    首次分析可能需要几十秒到一两分钟,取决于本机 CPU 速度——本地模型正在生成反馈,不需要联网。
+    <span class="en">The first analysis may take anywhere from tens of seconds to a couple of minutes depending on your CPU -- the local model is generating feedback, no network needed.</span>
   </p>
 {% endblock %}

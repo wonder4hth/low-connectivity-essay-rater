@@ -6,9 +6,7 @@
     <a class="button-link" href="{{ url_for('index') }}">&larr; {{ "返回" if lang == "zh" else "Back" }}</a>
   </p>
 
-  <div class="card">
-    {{ report_html | safe }}
-  </div>
+  {{ report_html | safe }}
 
   <div class="actions">
     <a class="button-link" href="{{ url_for('download', report_id=report_id, fmt='md') }}">
