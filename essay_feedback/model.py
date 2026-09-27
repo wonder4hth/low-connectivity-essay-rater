@@ -8,7 +8,7 @@ SEED = 42  # fixed for reproducibility
 
 # Separate connect vs. read timeout: fail fast (a few seconds) if Ollama isn't
 # reachable at all, but allow generation itself to take a while on CPU.
-_TIMEOUT = httpx.Timeout(connect=5.0, read=180.0, write=10.0, pool=5.0)
+_TIMEOUT = httpx.Timeout(connect=5.0, read=420.0, write=10.0, pool=5.0)
 _client = ollama.Client(timeout=_TIMEOUT)
 
 
